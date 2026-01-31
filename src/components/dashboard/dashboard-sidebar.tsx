@@ -5,9 +5,10 @@ import {
   LayoutGrid,
   Users,
   Clock,
-  Bell,
+  Radar,
   FileText,
   GitCompareArrows,
+  ClipboardList,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -21,11 +22,36 @@ import { usePathname } from 'next/navigation';
 
 const menuItems = [
   { href: '/dashboard', label: 'Overview', icon: LayoutGrid },
-  { href: '/dashboard/competitor-deep-dive', label: 'Competitor Deep-Dive', icon: Users },
-  { href: '/dashboard/brand-comparison', label: 'Brand Comparison', icon: GitCompareArrows },
-  { href: '#', label: 'Market Timeline', icon: Clock },
-  { href: '#', label: 'Alerts', icon: Bell },
-  { href: '#', label: 'Reports', icon: FileText },
+  {
+    href: '/dashboard/competitor-deep-dive',
+    label: 'Competitor Deep-Dive',
+    icon: Users,
+  },
+  {
+    href: '/dashboard/brand-comparison',
+    label: 'Brand Comparison',
+    icon: GitCompareArrows,
+  },
+  {
+    href: '/dashboard/change-detection',
+    label: 'Change Detection',
+    icon: Clock,
+  },
+  {
+    href: '/dashboard/early-signal-radar',
+    label: 'Early Signal Radar',
+    icon: Radar,
+  },
+  {
+    href: '/dashboard/executive-summary',
+    label: 'Executive Summary',
+    icon: FileText,
+  },
+  {
+    href: '/dashboard/weekly-brief',
+    label: 'Weekly Brief Builder',
+    icon: ClipboardList,
+  },
 ];
 
 export function DashboardSidebar() {
