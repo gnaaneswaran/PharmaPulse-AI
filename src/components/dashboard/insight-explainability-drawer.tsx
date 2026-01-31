@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { Lightbulb } from 'lucide-react';
 
 interface Insight {
   title: string;
@@ -93,6 +94,30 @@ export function InsightExplainabilityDrawer({
                 Confidence is high due to corroboration across multiple high-authority sources (NEJM publication, official company press release).
              </p>
            </div>
+           {insight.impact === 'High' && (
+             <>
+              <Separator />
+              <div className="rounded-lg border bg-accent/50 p-4">
+                  <div className="flex items-start gap-3">
+                    <Lightbulb className="h-5 w-5 mt-0.5 text-accent-foreground flex-shrink-0" />
+                    <div>
+                      <h4 className="font-semibold mb-1 text-accent-foreground">Why This Matters</h4>
+                      <div className="space-y-2 text-xs">
+                        <p>
+                          <span className="font-semibold">Market Overlap:</span> This event directly impacts our strategic focus in Alzheimer's disease, where our own candidate is in Phase I development.
+                        </p>
+                        <p>
+                          <span className="font-semibold">Strategic Risk:</span> Acme Pharma's progress could set a new efficacy benchmark, potentially raising the bar for our own clinical program and future market entry.
+                        </p>
+                         <p>
+                          <span className="font-semibold">Suggested Action:</span> Convene a strategy session with R&D and commercial leads to assess the impact on our development timeline and target product profile.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+            </>
+           )}
         </div>
         <SheetFooter className="mt-6">
             <p className="text-xs text-muted-foreground text-center w-full">

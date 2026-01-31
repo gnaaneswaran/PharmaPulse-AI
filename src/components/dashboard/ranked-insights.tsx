@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { InsightExplainabilityDrawer } from './insight-explainability-drawer';
 import { ArrowRight } from 'lucide-react';
+import { Progress } from '@/components/ui/progress';
 
 const insightsData = [
   {
@@ -49,6 +50,12 @@ const insightsData = [
 
 type Insight = (typeof insightsData)[0];
 
+const getConfidenceColor = (confidence: number) => {
+  if (confidence > 95) return 'hsl(var(--primary))';
+  if (confidence > 85) return 'hsl(var(--chart-2))';
+  return 'hsl(var(--chart-4))';
+};
+
 export function RankedInsights() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [selectedInsight, setSelectedInsight] = useState<Insight | null>(null);
@@ -79,8 +86,20 @@ export function RankedInsights() {
                 <div className="text-muted-foreground">
                   Novelty: <span className="font-semibold text-foreground">{insight.novelty}%</span>
                 </div>
-                <div className="text-muted-foreground">
-                  Confidence: <span className="font-semibold text-foreground">{insight.confidence}%</span>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <span>Confidence:</span>
+                  <Progress
+                    value={insight.confidence}
+                    className="w-20 h-2"
+                    style={
+                      {
+                        '--progress-indicator-color': getConfidenceColor(
+                          insight.confidence
+                        ),
+                      } as React.CSSProperties
+                    }
+                  />
+                  <span className="font-semibold text-foreground">{insight.confidence}%</span>
                 </div>
                 <Button
                   variant="link"

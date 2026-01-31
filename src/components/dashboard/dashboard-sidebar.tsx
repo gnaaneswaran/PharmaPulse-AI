@@ -9,6 +9,8 @@ import {
   FileText,
   GitCompareArrows,
   ClipboardList,
+  Activity,
+  BellRing,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -41,6 +43,16 @@ const menuItems = [
     href: '/dashboard/early-signal-radar',
     label: 'Early Signal Radar',
     icon: Radar,
+  },
+  {
+    href: '/dashboard/market-activity-heatmap',
+    label: 'Activity Heatmap',
+    icon: Activity,
+  },
+  {
+    href: '/dashboard/alert-rules',
+    label: 'Alert Rules',
+    icon: BellRing,
   },
   {
     href: '/dashboard/executive-summary',
