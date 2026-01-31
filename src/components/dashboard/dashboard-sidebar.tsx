@@ -73,7 +73,7 @@ export function DashboardSidebar() {
     <Sidebar>
       <SidebarHeader>
         <Link
-          href="/dashboard"
+          href="/"
           className="flex items-center gap-2 font-semibold"
         >
           <BrainCircuit className="h-6 w-6 text-primary" />

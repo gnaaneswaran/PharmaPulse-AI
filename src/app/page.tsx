@@ -1,5 +1,10 @@
-import { redirect } from 'next/navigation';
+import Home from './(landing)/page';
+import LandingLayout from './(landing)/layout';
 
 export default function RootPage() {
-  redirect('/dashboard');
+  return (
+    <LandingLayout>
+      <Home />
+    </LandingLayout>
+  );
 }
