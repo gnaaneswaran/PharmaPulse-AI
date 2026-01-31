@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 import {
   Card,
   CardHeader,
@@ -6,6 +8,9 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { InsightExplainabilityDrawer } from './insight-explainability-drawer';
+import { ArrowRight } from 'lucide-react';
 
 const insightsData = [
   {
@@ -42,34 +47,59 @@ const insightsData = [
   },
 ];
 
+type Insight = (typeof insightsData)[0];
+
 export function RankedInsights() {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [selectedInsight, setSelectedInsight] = useState<Insight | null>(null);
+
+  const handleExplainClick = (insight: Insight) => {
+    setSelectedInsight(insight);
+    setIsDrawerOpen(true);
+  };
+
   return (
-    <Card className="shadow-sm">
-      <CardHeader>
-        <CardTitle>Ranked Insights</CardTitle>
-        <CardDescription>
-          Prioritized market events based on impact, novelty, and relevance.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {insightsData.map((insight, index) => (
-          <div key={index} className="grid gap-2">
-            <h3 className="font-semibold">{insight.title}</h3>
-            <p className="text-sm text-muted-foreground">{insight.summary}</p>
-            <div className="flex flex-wrap items-center gap-4 text-sm">
-              <Badge variant={insight.impact === 'High' ? 'default' : 'secondary'}>
-                {insight.impact} Impact
-              </Badge>
-              <div className="text-muted-foreground">
-                Novelty: <span className="font-semibold text-foreground">{insight.novelty}%</span>
-              </div>
-              <div className="text-muted-foreground">
-                Confidence: <span className="font-semibold text-foreground">{insight.confidence}%</span>
+    <>
+      <Card className="shadow-sm">
+        <CardHeader>
+          <CardTitle>Ranked Insights</CardTitle>
+          <CardDescription>
+            Prioritized market events based on impact, novelty, and relevance.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {insightsData.map((insight, index) => (
+            <div key={index} className="grid gap-2">
+              <h3 className="font-semibold">{insight.title}</h3>
+              <p className="text-sm text-muted-foreground">{insight.summary}</p>
+              <div className="flex flex-wrap items-center gap-4 text-sm">
+                <Badge variant={insight.impact === 'High' ? 'default' : 'secondary'}>
+                  {insight.impact} Impact
+                </Badge>
+                <div className="text-muted-foreground">
+                  Novelty: <span className="font-semibold text-foreground">{insight.novelty}%</span>
+                </div>
+                <div className="text-muted-foreground">
+                  Confidence: <span className="font-semibold text-foreground">{insight.confidence}%</span>
+                </div>
+                <Button
+                  variant="link"
+                  className="p-0 h-auto text-sm"
+                  onClick={() => handleExplainClick(insight)}
+                >
+                  Explain Insight
+                  <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
               </div>
             </div>
-          </div>
-        ))}
-      </CardContent>
-    </Card>
+          ))}
+        </CardContent>
+      </Card>
+      <InsightExplainabilityDrawer
+        insight={selectedInsight}
+        open={isDrawerOpen}
+        onOpenChange={setIsDrawerOpen}
+      />
+    </>
   );
 }

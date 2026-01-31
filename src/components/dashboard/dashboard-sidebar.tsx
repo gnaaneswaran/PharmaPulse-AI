@@ -7,6 +7,7 @@ import {
   Clock,
   Bell,
   FileText,
+  GitCompareArrows,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -20,7 +21,8 @@ import { usePathname } from 'next/navigation';
 
 const menuItems = [
   { href: '/dashboard', label: 'Overview', icon: LayoutGrid },
-  { href: '#', label: 'Competitor Moves', icon: Users },
+  { href: '/dashboard/competitor-deep-dive', label: 'Competitor Deep-Dive', icon: Users },
+  { href: '/dashboard/brand-comparison', label: 'Brand Comparison', icon: GitCompareArrows },
   { href: '#', label: 'Market Timeline', icon: Clock },
   { href: '#', label: 'Alerts', icon: Bell },
   { href: '#', label: 'Reports', icon: FileText },
