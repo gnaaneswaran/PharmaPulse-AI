@@ -7,7 +7,7 @@ export default function LandingLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col bg-gradient-to-b from-[#F8FAFF] to-[#EEF2FF]">
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
