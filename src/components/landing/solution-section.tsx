@@ -8,22 +8,22 @@ import { CheckCircle2, Bot, Scan, FileText, Scale } from 'lucide-react';
 
 const solutions = [
   {
-    icon: <Scan className="h-8 w-8 text-accent-foreground" />,
-    title: 'Continuous, automated monitoring',
+    icon: <Scan className="h-8 w-8 text-primary" />,
+    title: 'Continuous, always-on monitoring',
     description: 'Our AI agents scan thousands of sources 24/7.',
   },
   {
-    icon: <Bot className="h-8 w-8 text-accent-foreground" />,
+    icon: <Bot className="h-8 w-8 text-primary" />,
     title: 'Event-level change detection',
     description: 'Identifies specific market events, not just noise.',
   },
   {
-    icon: <Scale className="h-8 w-8 text-accent-foreground" />,
+    icon: <Scale className="h-8 w-8 text-primary" />,
     title: 'Impact × Novelty × Relevance scoring',
     description: 'Proprietary algorithm ranks events by importance.',
   },
   {
-    icon: <FileText className="h-8 w-8 text-accent-foreground" />,
+    icon: <FileText className="h-8 w-8 text-primary" />,
     title: 'Ranked insights and real-time alerts',
     description: 'Delivers decision-ready intelligence, instantly.',
   },
@@ -44,7 +44,10 @@ export function SolutionSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {solutions.map((solution, index) => (
-            <Card key={index} className="bg-accent/50 shadow-md transition-transform hover:-translate-y-1">
+            <Card
+              key={index}
+              className="bg-muted/20 shadow-md transition-transform hover:-translate-y-1"
+            >
               <CardHeader>
                 <div className="flex items-center justify-between">
                   {solution.icon}

@@ -11,7 +11,7 @@ export function Footer() {
         <p className="text-center text-sm text-muted-foreground">
           {isDashboard
             ? 'Generated using public data sources only'
-            : `© ${new Date().getFullYear()} PharmaPulse AI. A Hackathon Project.`}
+            : 'Built using public data · AI-assisted analysis · Hackathon prototype'}
         </p>
       </div>
     </footer>

@@ -11,14 +11,14 @@ export function HeroSection() {
         <p className="mx-auto mt-4 max-w-2xl text-lg text-foreground sm:text-xl">
           Always-On Market Intelligence Agent for Pharma
         </p>
-        <p className="mx-auto mt-4 max-w-3xl text-lg italic text-muted-foreground">
-          An AI system that continuously detects pharma market moves and
-          converts public signals into ranked, decision-ready competitive
-          intelligence.
+        <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
+          An AI system that continuously tracks pharma launches, regulatory
+          updates, and messaging shifts, converting public market signals into
+          ranked, decision-ready competitive intelligence.
         </p>
         <div className="mt-8">
           <Button size="lg" asChild>
-            <Link href="/dashboard">View Dashboard</Link>
+            <Link href="/dashboard">👉 View Dashboard</Link>
           </Button>
         </div>
       </div>
