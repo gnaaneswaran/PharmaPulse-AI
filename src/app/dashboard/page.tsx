@@ -1,17 +1,19 @@
-import AlertGenerator from '@/components/dashboard/alert-generator';
+import { OverviewMetrics } from '@/components/dashboard/overview-metrics';
+import { RankedInsights } from '@/components/dashboard/ranked-insights';
+import { RealTimeAlerts } from '@/components/dashboard/real-time-alerts';
 
-export default function DashboardPage() {
+export default function DashboardOverviewPage() {
   return (
-    <div className="container py-12">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="mb-2 text-center text-4xl font-bold tracking-tight">
-          Market Intelligence Dashboard
-        </h1>
-        <p className="mb-8 text-center text-lg text-muted-foreground">
-          Generate a real-time market alert for a topic.
-        </p>
-        <AlertGenerator />
+    <>
+      <OverviewMetrics />
+      <div className="grid gap-4 md:gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <RankedInsights />
+        </div>
+        <div>
+          <RealTimeAlerts />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

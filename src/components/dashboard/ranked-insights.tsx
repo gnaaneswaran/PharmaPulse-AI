@@ -1,0 +1,75 @@
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  CardDescription,
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+
+const insightsData = [
+  {
+    title: "Acme Pharma's new Alzheimer's drug shows promise in Phase II",
+    summary:
+      'The trial data, published in NEJM, indicates a significant reduction in amyloid plaques, positioning it as a potential market disruptor.',
+    impact: 'High',
+    novelty: 92,
+    confidence: 98,
+  },
+  {
+    title: "FDA fast-tracks competitor's oncology therapy",
+    summary:
+      'Rival Corp received breakthrough therapy designation for their lung cancer treatment, potentially shortening time-to-market by up to 12 months.',
+    impact: 'High',
+    novelty: 85,
+    confidence: 99,
+  },
+  {
+    title: 'Shift in KOL sentiment for diabetes treatment',
+    summary:
+      'Social media and forum analysis reveals a growing preference among Key Opinion Leaders for a new GLP-1 agonist over traditional metformin.',
+    impact: 'Medium',
+    novelty: 78,
+    confidence: 89,
+  },
+  {
+    title: 'European Medicines Agency updates manufacturing guidelines',
+    summary:
+      'New requirements for sterile drug production (Annex 1) will require significant investment in facility upgrades across the industry.',
+    impact: 'Medium',
+    novelty: 65,
+    confidence: 95,
+  },
+];
+
+export function RankedInsights() {
+  return (
+    <Card className="shadow-sm">
+      <CardHeader>
+        <CardTitle>Ranked Insights</CardTitle>
+        <CardDescription>
+          Prioritized market events based on impact, novelty, and relevance.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {insightsData.map((insight, index) => (
+          <div key={index} className="grid gap-2">
+            <h3 className="font-semibold">{insight.title}</h3>
+            <p className="text-sm text-muted-foreground">{insight.summary}</p>
+            <div className="flex flex-wrap items-center gap-4 text-sm">
+              <Badge variant={insight.impact === 'High' ? 'default' : 'secondary'}>
+                {insight.impact} Impact
+              </Badge>
+              <div className="text-muted-foreground">
+                Novelty: <span className="font-semibold text-foreground">{insight.novelty}%</span>
+              </div>
+              <div className="text-muted-foreground">
+                Confidence: <span className="font-semibold text-foreground">{insight.confidence}%</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  );
+}

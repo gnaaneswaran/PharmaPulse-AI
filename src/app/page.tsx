@@ -1,13 +1,5 @@
-import { HeroSection } from '@/components/landing/hero-section';
-import { ProblemSection } from '@/components/landing/problem-section';
-import { SolutionSection } from '@/components/landing/solution-section';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
-  return (
-    <div className="flex flex-col">
-      <HeroSection />
-      <ProblemSection />
-      <SolutionSection />
-    </div>
-  );
+export default function RootPage() {
+  redirect('/dashboard');
 }
