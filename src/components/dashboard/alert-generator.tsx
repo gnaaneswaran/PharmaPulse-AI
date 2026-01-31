@@ -132,17 +132,3 @@ function ScoreDisplay({
     </div>
   );
 }
-
-// Small style override for Progress to accept a color
-// This can be done by modifying the progress component, but for simplicity here.
-const originalProgress = Progress;
-// @ts-ignore
-Progress = (props) => (
-  <originalProgress.Root {...props} >
-    {/* @ts-ignore */}
-    <originalProgress.Indicator
-      className="h-full w-full flex-1 bg-primary transition-all"
-      style={{ transform: `translateX(-${100 - (props.value || 0)}%)`, backgroundColor: props.style?.['--progress-indicator-color'] }}
-    />
-  </originalProgress.Root>
-)
